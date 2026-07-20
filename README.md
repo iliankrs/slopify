@@ -1,2 +1,2 @@
 # slopify
-joa musikplayer im terminal mit pygame 
+EPIC MUSIC PLAYER IN TERMINAL WITH PYGAME
