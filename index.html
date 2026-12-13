@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slopify – Lokaler Audio-Player</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="slopify-window" aria-label="Slopify lokaler Audio-Player">
+    <header class="slopify-titlebar">
+      <div class="slopify-titlebar__left">
+        <button type="button" class="slopify-burger" id="menuBtn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="sideDrawer"><span></span><span></span><span></span></button>
+        <h1>Slopify</h1>
+      </div>
+      <div class="slopify-titlebar__right">
+        <span class="slopify-status" id="statusBadge">READY</span>
+        <a class="slop-back-link" href="https://iliankrs.github.io/">← SlopHub</a>
+      </div>
+    </header>
+
+    <aside class="slopify-drawer" id="sideDrawer" aria-label="Slopify Menü" hidden>
+      <div>
+        <strong>Ansicht</strong>
+        <button type="button" class="drawer-btn" id="onlyFavsBtn">★ Nur Favoriten: AUS</button>
+        <label class="file-button" for="fileInput">+ Lokale Dateien öffnen</label>
+        <input type="file" id="fileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" multiple hidden />
+      </div>
+      <div>
+        <strong>Tastatur</strong>
+        <ul>
+          <li><b>Space</b> Play / Pause</li>
+          <li><b>← / →</b> Voriger / nächster Titel</li>
+          <li><b>/</b> Suche · <b>Esc</b> schließen</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="slopify-lcd">
+      <canvas id="visualizer" width="560" height="64"></canvas>
+      <div class="now-playing">
+        <div>
+          <span id="nowStatus">KEIN TITEL</span>
+          <h2 id="trackTitle">Wähle lokale Audiodateien</h2>
+        </div>
+        <span id="timeDisplay">00:00 / 00:00</span>
+      </div>
+    </section>
+
+    <section class="transport" aria-label="Wiedergabe-Steuerung">
+      <button type="button" id="prevBtn" aria-label="Voriger Titel">◀</button>
+      <button type="button" id="playBtn" class="transport__play" aria-label="Abspielen">▶</button>
+      <button type="button" id="nextBtn" aria-label="Nächster Titel">▶▶</button>
+      <label class="volume"><span>Vol</span><input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.7" /></label>
+    </section>
+
+    <section class="search-row">
+      <input type="search" id="searchInput" placeholder="Titel oder Datei suchen... (/)" aria-label="Musik suchen" />
+      <button type="button" id="clearBtn" title="Playlist leeren">Leeren</button>
+    </section>
+
+    <section class="track-list" id="trackList" aria-label="Playlist"></section>
+    <footer><span id="footerStatus">Keine Dateien geladen</span><span>Lokale Bibliothek · Favoriten werden gespeichert</span></footer>
+    <audio id="audioPlayer" preload="metadata"></audio>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
