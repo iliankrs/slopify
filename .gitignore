@@ -5,3 +5,5 @@ venv/
 myenv/
 .env
 music/*.tmp
+music/*.mp3
+web.py
